@@ -8,9 +8,10 @@ export const DATA_EVENT='explorearoundyou-data-change';
 export const TRANSACTION_KEY='explorearoundyou-storage-transaction';
 export const MAX_BACKUP_BYTES=10*1024*1024;
 export const DEVICE_KEYS=['explorearoundyou-trips','explorearoundyou-saved','explorearoundyou-visits','explorearoundyou-interests','explorearoundyou-theme','explorearoundyou-style','explorearoundyou-mist','explorearoundyou-welcome','explorearoundyou-interest-themes:guest'] as const;
+export const EPHEMERAL_DEVICE_KEYS=['explorearoundyou-recent-searches','explorearoundyou-sync-queue','explorearoundyou-sync-meta'] as const;
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type DeviceBackup={format:'explorearoundyou-backup';version:1;exportedAt:string;data:{trips:Trip[];saved:Place[];visits:Visit[];interests:string[];preferences:Record<string,string>}};
-function allowed(key:string){return (DEVICE_KEYS as readonly string[]).includes(key)||key.startsWith('explorearoundyou-interest-themes:')&&key.length<250}
+function allowed(key:string){return (DEVICE_KEYS as readonly string[]).includes(key)||(EPHEMERAL_DEVICE_KEYS as readonly string[]).includes(key)||key.startsWith('explorearoundyou-interest-themes:')&&key.length<250}
 function restore(store:Store,before:Record<string,string|null>){for(const key of Object.keys(before).reverse()){const value=before[key];if(value===null)store.removeItem(key);else store.setItem(key,value)}}
 /** Recovery rolls an interrupted multi-key operation back before reading device data. */
 export function recoverDeviceStorage(store:Store){

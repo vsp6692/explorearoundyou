@@ -1,5 +1,7 @@
 # Premium discovery implementation
 
+> Historical premium-stage snapshot. Publication/tunnel notes and test counts below are superseded by `../../.ai-context/HANDOFF.md`, `../WEB_RELEASE_STATUS.md` and `../EXECUTION_PHASES.md`. GitHub Pages is now live; native/OAuth/device acceptance remains incomplete.
+
 Updated 2026-11-18. The user approved implementation after the Stage 1 audit.
 
 ## Completed stages

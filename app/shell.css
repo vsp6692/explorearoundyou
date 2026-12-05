@@ -13,3 +13,38 @@
 .device-data-panel{margin:24px 0;padding:22px;border:1px solid var(--app-line);border-radius:20px;background:var(--app-card)}.device-data-panel h2{font-size:21px}.device-data-panel p{font-size:14px;line-height:1.7}.data-actions{display:flex;flex-wrap:wrap;gap:8px}.device-data-panel details{margin-top:18px;border-top:1px solid var(--app-line);padding-top:10px}.device-data-panel summary{min-height:44px;cursor:pointer;padding:10px 0}.device-data-panel details>.ui-button{margin:8px 8px 8px 0}.backup-preview,.delete-device-confirm{margin-top:18px;padding:16px;background:var(--app-bg);border-radius:16px}.backup-preview h3{font-size:17px;margin:0}.delete-device-confirm label{display:block;font-size:14px;line-height:1.6}.delete-device-confirm input{display:block;width:100%;font-size:16px;min-height:44px;margin-top:8px;padding:10px;border:1px solid var(--app-line);border-radius:10px;color:var(--app-ink);background:var(--app-card)}.backup-preview button,.delete-device-confirm button{margin:8px 6px 0 0}
 .screen-recovery{padding:32px 22px;max-width:600px;margin:auto;color:var(--app-ink);background:var(--app-card);border-radius:20px}.screen-recovery h2{font-size:24px}.screen-recovery p{line-height:1.7}.screen-recovery button{margin:8px 8px 8px 0}.screen-recovery a{display:block;min-height:44px;padding:12px 0;color:var(--focus)}.skip-content{position:fixed;top:-90px;left:12px;z-index:100;background:var(--app-card);color:var(--app-ink);border:2px solid var(--focus);padding:12px 18px;border-radius:12px}.skip-content:focus{top:12px}.standalone-recovery{max-width:600px;margin:10vh auto;padding:24px;font:16px/1.7 system-ui;color:#28252b}.standalone-recovery a,.standalone-recovery button{display:inline-block;padding:12px;margin:8px;min-height:44px}.app-map-panel>.screen-recovery{align-self:center}.app-map-panel:has(>.premium-explorer){min-height:0}
 .information-page{max-width:760px;margin:0 auto;padding:32px 24px 80px;line-height:1.7;color:#292b28;background:#fcf7f4;min-height:100dvh}.information-page h1{font-size:2rem;line-height:1.2;margin:32px 0 16px}.information-page h2{font-size:1.2rem;margin:28px 0 10px}.information-page a{color:#275a48;text-decoration:underline;text-underline-offset:3px}.profile-policy-links{display:flex;gap:20px;flex-wrap:wrap;padding:20px 0;font-size:.9rem}.profile-policy-links a{text-decoration:underline;text-underline-offset:3px}
+
+/* Crisp luminous topbar & navigation rail polish */
+.travel-app .app-topbar{background:var(--app-card);border-bottom:1px solid var(--app-line);box-shadow:none}
+.travel-app .app-wordmark{font-weight:700;letter-spacing:-.4px;font-size:17px}
+.travel-app .app-wordmark>span:first-child{background:var(--accent-lilac);color:var(--accent-primary);border-radius:12px;width:36px;height:36px}
+.travel-app .app-bottom-nav{background:var(--app-card);border-color:var(--app-line)}
+.travel-app .app-bottom-nav>button{color:var(--app-muted);font-weight:500}
+.travel-app .app-bottom-nav>button[aria-current=page]{color:var(--accent-primary);background:var(--accent-lilac);font-weight:650}
+@media(min-width:1024px){
+ .travel-app{grid-template-columns:76px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr)}
+ .travel-app .app-topbar{height:56px;min-height:56px;padding:0 20px}
+ .travel-app .app-bottom-nav{padding:12px 8px;gap:6px}
+ .travel-app .app-bottom-nav>button{min-height:58px;font-size:11px;border-radius:14px}
+}
+
+/* Unified luminous light-theme tokens across Home, Trips, Journal, Saved, Profile, and info pages */
+.information-page{background:#f8fafc;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}
+.information-page a{color:#1a73e8}
+.travel-app .primary-button{background:#1a73e8;border-color:#1a73e8;box-shadow:0 2px 8px rgba(26,115,232,.24)}
+.travel-app .primary-button:hover{background:#1557b0;border-color:#1557b0}
+.travel-app .peach{background:#fff7ed;color:#9a3412}
+.travel-app .sage{background:#ecfdf5;color:#065f46}
+.travel-app .lilac{background:#eff6ff;color:#1e40af}
+.travel-app .sky{background:#f0f9ff;color:#075985}
+.travel-app .first-memory>span{background:#eff6ff;color:#1a73e8}
+.travel-app .trip-polish .new-trip-card>span{background:#eff6ff;color:#1a73e8}
+.travel-app .trip-polish .detail-tabs button[aria-pressed=true],.travel-app .trip-polish .trip-filters button[aria-pressed=true],.travel-app .journal-tabs button[aria-pressed=true]{background:#1a73e8;color:#ffffff;border-color:#1a73e8}
+.travel-app .offline-banner{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;background:#fef3c7;color:#78350f;border-bottom:1px solid #fde68a;font-size:12.5px;font-weight:550;z-index:20}
+.travel-app.app-dark .offline-banner{background:#451a03;color:#fde68a;border-color:#78350f}
+.cloud-sync-card{margin:20px 0;padding:20px;border:1px solid var(--app-line);border-radius:18px;background:var(--app-card)}
+.cloud-sync-card h2{font-size:19px;margin:0 0 8px}
+.cloud-sync-card p{font-size:13.5px;line-height:1.6;margin:6px 0}
+.cloud-sync-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sync-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--accent-lilac);color:var(--accent-primary)}
+.sync-badge.is-offline{background:#fef3c7;color:#92400e}

@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Explore Around You",
+    "slug": "explorearoundyou",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "explorearoundyou",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vsp6692.explorearoundyou",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Explore Around You uses your location only while the app is open to discover nearby places and show approximate distances."
+      },
+      "associatedDomains": [
+        "applinks:vsp6692.github.io"
+      ]
+    },
+    "android": {
+      "package": "com.vsp6692.explorearoundyou",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "vsp6692.github.io",
+              "pathPrefix": "/explorearoundyou"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Explore Around You uses your location to show nearby places and distances."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

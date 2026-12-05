@@ -1,5 +1,7 @@
 # One exploration experience: web, iOS and Android
 
+> Historical proposal: the Capacitor/WebView native delivery section below is superseded by the later explicit React Native/Expo requirement. No native project has been implemented. Follow `../.ai-context/HANDOFF.md` and `EXECUTION_PHASES.md` for current direction.
+
 The user's three travel-app references are the accepted visual direction (2026-11-17). The website should share that direction with the future iPhone/iPad and Android apps.
 
 ## Design contract

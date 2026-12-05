@@ -8,8 +8,15 @@ const coordinate=(value:unknown)=>typeof value==='number'||typeof value==='strin
 const normalized=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 function matchesCategory(category:string,row:Record<string,unknown>){
  const type=String(row.type),group=String(row.class||row.category||'');
- const kinds:Record<string,string[]>={Stays:['hotel','hostel','guest_house','motel','apartment'],Food:['restaurant','cafe','fast_food','food_court','ice_cream','bar','pub'],Parks:['park','garden','nature_reserve','wood','forest'],Beaches:['beach'],Attractions:['attraction','museum','viewpoint','artwork','monument','castle','zoo','theme_park','town_hall','community_centre','place_of_worship'],Fun:['playground','water_park','sports_centre','stadium','cinema','theatre','theme_park']};
- return category==='Shopping'?group==='shop'||['mall','department_store','supermarket','books'].includes(type):!kinds[category]||kinds[category].includes(type);
+ const kinds:Record<string,string[]>={
+  Stays:['hotel','hostel','guest_house','motel','apartment','chalet','camp_site','caravan_site','resort'],
+  Food:['restaurant','cafe','coffee_shop','fast_food','food_court','ice_cream','bar','pub','biergarten'],
+  Parks:['park','garden','nature_reserve','national_park','wood','forest','heath','grassland','picnic_site','waterfall','peak'],
+  Beaches:['beach'],
+  Attractions:['attraction','museum','viewpoint','gallery','artwork','monument','memorial','castle','ruins','archaeological_site','fort','zoo','aquarium','theme_park','town_hall','community_centre','place_of_worship','lighthouse'],
+  Fun:['playground','water_park','sports_centre','stadium','cinema','theatre','arts_centre','theme_park','amusement_arcade','adventure_park','escape_game','fitness_centre','climbing','bowling_alley','golf_course','ice_rink','swimming_pool','marina']
+ };
+ return category==='Shopping'?group==='shop'||['mall','department_store','supermarket','books','marketplace'].includes(type):!kinds[category]||kinds[category].includes(type);
 }
 export function matchPlaceRecord(place:Place,payload:unknown):Record<string,unknown>|undefined{
  if(!Array.isArray(payload))return;
@@ -27,7 +34,7 @@ export function matchPlaceRecord(place:Place,payload:unknown):Record<string,unkn
 export function mappedDetails(place:Place,row:Record<string,unknown>):Place{
  const tags=object(row.extratags),address=object(row.address);
  const osmRef=/^(node|way|relation)$/.test(String(row.osm_type))&&/^\d+$/.test(String(row.osm_id))?`${row.osm_type}/${row.osm_id}`:undefined;
- return {...place,osmRef,description:text(tags.description)?.slice(0,600)||place.description,descriptionSource:text(tags.description)?osmRef?`https://www.openstreetmap.org/${osmRef}`:undefined:place.descriptionSource,address:[address.house_number,address.road,address.suburb,address.city||address.town].filter(v=>typeof v==='string').join(', ')||place.address,website:safeWebsite(text(tags.website)||text(tags['contact:website']))||place.website,cuisine:text(tags.cuisine)||place.cuisine,openingHours:text(tags.opening_hours)||place.openingHours,photoTitle:commonsTitle(tags.wikimedia_commons)||commonsTitle(tags.image)||place.photoTitle,wikidata:/^Q\d+$/.test(String(tags.wikidata))?String(tags.wikidata):place.wikidata};
+ return {...place,osmRef,description:text(tags.description)?.slice(0,600)||place.description,descriptionSource:text(tags.description)?osmRef?`https://www.openstreetmap.org/${osmRef}`:undefined:place.descriptionSource,address:[address.house_number,address.road,address.suburb,address.city||address.town||address.village||address.municipality].filter(v=>typeof v==='string').join(', ')||place.address,website:safeWebsite(text(tags.website)||text(tags['contact:website']))||place.website,cuisine:text(tags.cuisine)||place.cuisine,openingHours:text(tags.opening_hours)||place.openingHours,photoTitle:commonsTitle(tags.wikimedia_commons)||commonsTitle(tags.image)||place.photoTitle,wikidata:/^Q\d+$/.test(String(tags.wikidata))?String(tags.wikidata):place.wikidata};
 }
 export function linkedWikiDetails(payload:unknown,id:string){
  const entity=object(object(object(payload).entities)[id]),claims=object(entity.claims);

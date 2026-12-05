@@ -3,7 +3,7 @@ import {readBookmarks} from './bookmarks';
 import {samePlace} from './adventures';
 export type TripCover='coast'|'mountains'|'city';
 export type TripInput={name:string;destination:string;startDate:string;endDate:string;travellers:number;cover:TripCover};
-export type Trip=TripInput&{id:string;places:Place[];stopDays?:Record<string,string>;memories:{id:string;text:string;createdAt:string}[];createdAt:string;bookmarked:boolean};
+export type Trip=TripInput&{id:string;places:Place[];stopDays?:Record<string,string>;memories:{id:string;text:string;createdAt:string}[];createdAt:string;updatedAt?:string;bookmarked:boolean};
 export const TRIPS_KEY='explorearoundyou-trips';
 export function validDate(value:unknown):value is string{return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value}
 export function validateTrip(input:TripInput){
@@ -36,6 +36,10 @@ export function initialTripPlaces(input:Place[]=[]):Place[]{
  }
  return places;
 }
+export function createTrip(input:TripInput,initialPlaces:Place[]=[]):Trip{
+ const clean=validateTrip(input),now=new Date().toISOString();
+ return {...clean,id:typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():`trip-${Date.now()}`,places:initialTripPlaces(initialPlaces),memories:[],createdAt:now,updatedAt:now,bookmarked:false};
+}
 export function readTrips(raw:string|null):Trip[]{
  try{const rows:unknown=JSON.parse(raw||'[]');if(!Array.isArray(rows))return [];const seen=new Set<string>();return rows.slice(0,100).flatMap(row=>{
   if(!row||typeof row!=='object')return [];const p=row as Trip;
@@ -43,6 +47,7 @@ export function readTrips(raw:string|null):Trip[]{
   let input:TripInput;try{input=validateTrip(p)}catch{return []}
   const memoryIds=new Set<string>();const memories=Array.isArray(p.memories)?p.memories.slice(0,100).flatMap(m=>{if(!m||typeof m.id!=='string'||memoryIds.has(m.id)||typeof m.text!=='string'||!m.text.trim()||typeof m.createdAt!=='string'||!Number.isFinite(Date.parse(m.createdAt)))return [];memoryIds.add(m.id);return [{id:m.id,text:m.text.slice(0,2000),createdAt:m.createdAt}]}):[];
   const places=readBookmarks(JSON.stringify(p.places||[])).slice(0,100),stopDays=sanitizeStopDays(p.stopDays,places,input.startDate,input.endDate);
-  seen.add(p.id);return [{...input,id:p.id,createdAt:p.createdAt,bookmarked:p.bookmarked===true,places,...(stopDays?{stopDays}:{}),memories}];
+  const updatedAt=typeof p.updatedAt==='string'&&Number.isFinite(Date.parse(p.updatedAt))?p.updatedAt:undefined;
+  seen.add(p.id);return [{...input,id:p.id,createdAt:p.createdAt,...(updatedAt?{updatedAt}:{}),bookmarked:p.bookmarked===true,places,...(stopDays?{stopDays}:{}),memories}];
  })}catch{return []}
 }

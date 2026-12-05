@@ -1,5 +1,7 @@
 # Explore Around You — complete project handoff
 
+> Current continuation entry point: `.ai-context/HANDOFF.md`. This file is a cumulative historical log; older initial-state claims are superseded by the verified snapshot and current source.
+
 Last updated: 2026-11-18 (Asia/Kolkata).
 
 ## Latest continuation

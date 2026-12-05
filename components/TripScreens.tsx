@@ -8,6 +8,7 @@ import {Button,EmptyState,IconButton,Skeleton} from './ui';
 import type {useTrips} from './useTrips';
 import {samePlace} from '../lib/adventures';
 import {tripDates,tripStatus,type Trip,type TripCover as TripCoverKind} from '../lib/trips';
+import {tripShareText,tripShareUrl} from '../lib/sharing';
 import type {Place} from '../lib/places';
 
 type Section='Itinerary'|'Journal'|'Photos';
@@ -62,8 +63,13 @@ export default function TripScreens({controller,creating,initialPlace,onCreated,
  }
  if(trip){
   const available=saved.filter(place=>!trip.places.some(stop=>samePlace(stop,place)));
+  async function shareTrip(item:Trip){
+   const text=tripShareText(window.location.origin,item),url=tripShareUrl(window.location.origin,item);
+   if(navigator.share){try{await navigator.share({title:item.name,text,url});return}catch(err){if(err instanceof Error&&err.name==='AbortError')return}}
+   try{await navigator.clipboard.writeText(text);setNotice('Trip itinerary and link copied to clipboard.')}catch{setNotice(url)}
+  }
   return <section className="trip-screen trip-polish trip-detail app-content">
-   <div className="trip-detail-cover"><TripCover trip={trip}/><div className="trip-cover-actions"><IconButton icon="back" label="Back to my trips" onClick={()=>{setSelected(null);setConfirm(false);setAdding(false);setNotice('')}}/><IconButton icon="edit" label="Edit this trip" onClick={()=>{setEditing(true);setFormError('');setStartDate(trip.startDate);setEndDate(trip.endDate);setCover(trip.cover)}}/></div></div>
+   <div className="trip-detail-cover"><TripCover trip={trip}/><div className="trip-cover-actions"><IconButton icon="back" label="Back to my trips" onClick={()=>{setSelected(null);setConfirm(false);setAdding(false);setNotice('')}}/><div className="trip-cover-right-actions"><IconButton icon="share" label="Share this trip" onClick={()=>shareTrip(trip)}/><IconButton icon="edit" label="Edit this trip" onClick={()=>{setEditing(true);setFormError('');setStartDate(trip.startDate);setEndDate(trip.endDate);setCover(trip.cover)}}/></div></div></div>
    <div className="trip-detail-body">
     <header className="trip-title-panel"><span className="status-badge"><i/>{tripStatus(trip)}</span><h1>{trip.name}</h1><p>{trip.destination}</p><div className="trip-meta"><span><AppIcon name="calendar" size={17}/>{tripDates(trip)}</span><span><AppIcon name="profile" size={17}/>{trip.travellers} {trip.travellers===1?'traveller':'travellers'}</span></div></header>
     <nav className="detail-tabs" aria-label="Trip sections">{(['Itinerary','Journal','Photos'] as const).map((section,index)=><button key={section} aria-pressed={tab===section} onClick={()=>{setTab(section);setNotice('')}}><AppIcon name={index===0?'calendar':index===1?'journal':'image'} size={21}/>{section}</button>)}<button onClick={()=>onShowTripMap?onShowTripMap(trip):trip.places[0]?onSelectPlace(trip.places[0]):onExplore()}><AppIcon name="map" size={21}/>Map</button></nav>
